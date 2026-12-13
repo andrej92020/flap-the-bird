@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b0folx7o4enc3"]
+
+[sub_resource type="GDScript" id="GDScript_fred1"]
+script/source = "extends Node
+
+var high_score = 0
+var save_path = \"user://variable.save\"
+
+func save():
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	file.store_var(high_score)
+
+func load_data():
+	if FileAccess.file_exists(high_score):
+		var file = FileAccess.open(save_path, FileAccess.READ)
+		high_score= file.get_var(high_score)
+	else:
+		print(\"you messed up\")
+		high_score= 0
+"
+
+[node name="10-11" type="Node" unique_id=125767221]
+script = SubResource("GDScript_fred1")
