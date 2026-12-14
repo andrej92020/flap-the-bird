@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://blblbijo351v"]
 
-[ext_resource type="Script" uid="uid://cfohrxyxwqyvv" path="res://scripts/flying.gd" id="1_twsrt"]
-[ext_resource type="Texture2D" uid="uid://bghgwgk112lvb" path="res://assets/long_borb1.png" id="2_twsrt"]
-[ext_resource type="Texture2D" uid="uid://tw141o3hhw08" path="res://assets/long_borb2.png" id="3_b7mtg"]
-[ext_resource type="Texture2D" uid="uid://uihrq6g6f5jo" path="res://assets/long_borb3.png" id="4_bdh3x"]
+[ext_resource type="Script" uid="uid://c5pxhk5vusnf8" path="res://scripts/move.gd" id="1_twsrt"]
+[ext_resource type="Texture2D" uid="uid://ccjgwrbwl5hsw" path="res://assets/new content/rat1.png" id="2_twsrt"]
+[ext_resource type="Texture2D" uid="uid://coo8fbnwls20h" path="res://assets/new content/rat2.png" id="3_b7mtg"]
+[ext_resource type="Texture2D" uid="uid://dfsx3dgh3gshc" path="res://assets/new content/rat3.png" id="4_bdh3x"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u0ya7"]
 animations = [{
@@ -18,22 +18,24 @@ animations = [{
 "texture": ExtResource("4_bdh3x")
 }],
 "loop": 1,
-"name": &"flying_1",
+"name": &"new_animation",
 "speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dtglo"]
-radius = 16.0
-height = 34.0
+radius = 9.0
+height = 36.0
 
-[node name="bird" type="CharacterBody2D" unique_id=613165244]
+[node name="rat" type="CharacterBody2D" unique_id=613165244]
 script = ExtResource("1_twsrt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=981727634]
 position = Vector2(-0.25, 0)
 scale = Vector2(0.99019605, 1)
 sprite_frames = SubResource("SpriteFrames_u0ya7")
-animation = &"flying_1"
+animation = &"new_animation"
+frame = 1
+frame_progress = 0.4956161
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=496536563]
 rotation = 1.5707964

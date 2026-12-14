@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5avhgtywomy8"]
 
 [ext_resource type="Script" uid="uid://um82j8rm33i3" path="res://scripts/pipe.gd" id="1_arpqm"]
-[ext_resource type="Texture2D" uid="uid://ue251u2k7pua" path="res://assets/pipe.png" id="2_8p0di"]
+[ext_resource type="Texture2D" uid="uid://ds6no0mywq87s" path="res://assets/new content/pipe.png" id="2_arpqm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
 size = Vector2(72, 525)
@@ -22,7 +22,7 @@ size = Vector2(7, 180)
 script = ExtResource("1_arpqm")
 
 [node name="Lower" type="Sprite2D" parent="." unique_id=357840209]
-texture = ExtResource("2_8p0di")
+texture = ExtResource("2_arpqm")
 offset = Vector2(0, 360)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253576053]
@@ -34,7 +34,7 @@ position = Vector2(0, 98)
 shape = SubResource("RectangleShape2D_dtglo")
 
 [node name="Upper" type="Sprite2D" parent="." unique_id=754359859]
-texture = ExtResource("2_8p0di")
+texture = ExtResource("2_arpqm")
 offset = Vector2(0, -380)
 flip_v = true
 

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://de5no07c77n38"]
 
-[ext_resource type="Texture2D" uid="uid://6hwyguu1elsx" path="res://assets/bg.png" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://dprypth7uc1in" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://5avhgtywomy8" path="res://scenes/pipe.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://blblbijo351v" path="res://scenes/bird.tscn" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://da1yuxkjjihb4" path="res://assets/new content/sw.png" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://c6ihjuj7rvmt2" path="res://scenes/ground.tscn" id="4_jyhfs"]
 [ext_resource type="FontFile" uid="uid://b5w27bwe0eccy" path="res://assets/pixelated-elegance-font/PixelatedEleganceRegular-ovawB.ttf" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dpg2rtwk3fbfe" path="res://scenes/game_over.tscn" id="7_o6xl0"]
@@ -15,15 +15,22 @@ pipe_scene = ExtResource("2_tbgi4")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1542093484]
 position = Vector2(432, 385)
-texture = ExtResource("1_o5qli")
+texture = ExtResource("3_tipki")
 
 [node name="bird" parent="." unique_id=613165244 instance=ExtResource("3_jyhfs")]
+z_index = 1
+position = Vector2(48, 361)
+scale = Vector2(2, 2)
 
 [node name="ground" parent="." unique_id=1274622564 instance=ExtResource("4_jyhfs")]
 z_index = 1
 
+[node name="ground2" parent="." unique_id=590928593 instance=ExtResource("4_jyhfs")]
+z_index = 1
+position = Vector2(-2, -925)
+
 [node name="PipeTimer" type="Timer" parent="." unique_id=262684017]
-wait_time = 1.5
+wait_time = 0.7
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=352806906]
 z_index = 1
@@ -39,6 +46,10 @@ text = "SCORE:0"
 
 [node name="GameOver" parent="." unique_id=5716254 instance=ExtResource("7_o6xl0")]
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=733193278]
+position = Vector2(433, 387)
+
 [connection signal="hit" from="ground" to="." method="_on_ground_hit"]
+[connection signal="hit" from="ground2" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
 [connection signal="restart" from="GameOver" to="." method="_on_game_over_restart"]

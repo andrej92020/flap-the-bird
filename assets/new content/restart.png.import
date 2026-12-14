@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bghgwgk112lvb"
-path="res://.godot/imported/long_borb1.png-6ac3266d5246dff85aa07ca5c8220f3c.ctex"
+uid="uid://b0nemd7vfdj2q"
+path="res://.godot/imported/restart.png-8641a3203b9fdb23f129f00f3da6430d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/long_borb1.png"
-dest_files=["res://.godot/imported/long_borb1.png-6ac3266d5246dff85aa07ca5c8220f3c.ctex"]
+source_file="res://assets/new content/restart.png"
+dest_files=["res://.godot/imported/restart.png-8641a3203b9fdb23f129f00f3da6430d.ctex"]
 
 [params]
 

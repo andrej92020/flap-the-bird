@@ -7,11 +7,11 @@ var game_run : bool
 var game_over : bool
 var scroll
 var score
-var Scroll_speed:float=3
+var Scroll_speed:int=6
 var screen_size : Vector2i
 var ground_height : int
 var pipes : Array
-var Pipe_delay:int=100
+var Pipe_delay:int=0
 const Pipe_range:int=200
 
 var flap
@@ -20,8 +20,9 @@ func _ready():
 	screen_size = get_window().size
 	ground_height = $ground.get_node("Sprite2D").texture.get_height()
 	new_game()
-	flap = $bird.flap()
 	load_data()
+	$bird.reset()
+
 
 func new_game():
 	game_run = false
@@ -29,16 +30,12 @@ func new_game():
 	score = 0
 	scroll=0
 	load_data()
-	$ScoreLabel.text = "SCORE: "+ str(score)+"\n"+"HIGH SCORE: "+str(high_score)+"\n"+"press left mouse button to start"+"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"+"GOAL: GET TO 15 HIGH SCORE"
+	$ScoreLabel.text = "SCORE: "+ str(score)+"\n"+"HIGH SCORE: "+str(high_score)+"\n"+"press left mouse button to start"
 	$GameOver.hide()
 	get_tree().call_group("pipes","queue_free")
 	pipes.clear()
 	generate_pipes()
 	$bird.reset()
-	Scroll_speed=3
-	Pipe_delay=100
-	if (high_score>=15):
-		stop_game()
 
 func _input(event):
 	if game_over == false:
@@ -48,7 +45,6 @@ func _input(event):
 					start_game()
 				else:
 					if $bird.flying:
-						$bird.flap()
 						check_top()
 	if Input.is_action_pressed("score0"):
 		high_score=0
@@ -67,6 +63,7 @@ func _process(delta):
 		if scroll>=screen_size.x:
 			scroll =0
 		$ground.position.x=-scroll
+		$ground2.position.x=-scroll
 		for pipe in pipes:
 			pipe.position.x -= Scroll_speed
 
@@ -87,13 +84,7 @@ func generate_pipes():
 func scored():
 	score += 1
 	$ScoreLabel.text = "SCORE: "+ str(score)+"\n"+"HIGH SCORE: "+str(high_score)
-	if (score/6==1):
-		Scroll_speed=Scroll_speed-0.5
-		Pipe_delay=Pipe_delay-25
-	else:
-		Scroll_speed=Scroll_speed+1
-		Pipe_delay=Pipe_delay+20
-	
+
 
 func check_top():
 	if $bird.position.y<0:
